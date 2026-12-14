@@ -43,7 +43,7 @@ jobs:
           sudo apt-get install ccache apksigner -y
       - name: Update Android SDK CMake version
         run: |
-          echo "y" | ${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager "cmake;3.30.3" "ndk;27.3.13750724" "platforms;android-37"
+          echo "y" | ${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager "cmake;3.30.3" "ndk;27.3.13750724" "platforms;android-36"
       - name: Build
         run: |
           export JAVA_HOME="$JAVA_HOME_17_X64"
