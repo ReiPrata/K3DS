@@ -1184,8 +1184,8 @@
     <string name="compress_decompress_installed_app">Already installed applications cannot be compressed or decompressed.</string>
 
     <!-- Update Checker -->
-    <string name="stable_channel_update_link" translatable="false">https://azahar-emu.org/pages/download/</string>
-    <string name="prerelease_channel_update_link" translatable="false">https://github.com/azahar-emu/azahar/releases</string>
+    <string name="stable_channel_update_link" translatable="false">https://github.com/ReiPrata/K3DS/actions</string>
+    <string name="prerelease_channel_update_link" translatable="false">https://github.com/ReiPrata/K3DS/releases</string>
     <string name="update_available">Update Available</string>
     <string name="update_available_description">A newer version of Azahar is available (version %1$s).\nWould you like to download it?</string>
     <string name="check_for_updates">Check For Updates</string>
@@ -1201,4 +1201,7 @@
     <string name="k3ds_volume">Console volume</string>
     <string name="k3ds_controls">Enable HOME, ZL, ZR and C-Stick</string>
     <string name="k3ds_attribution">K3DS is based on Citra, Azahar and AzaharPlus. Original Azahar logo credits: PabloMK7 and angyartanddraw.</string>
+    <string name="k3ds_profile">Console profile settings</string>
+    <string name="k3ds_diagnostics">System application inventory</string>
+    <string name="k3ds_diagnostics_report">Available HOME regions: %1$s\n\nSystem applications detected in the library:\n%2$s</string>
 </resources>

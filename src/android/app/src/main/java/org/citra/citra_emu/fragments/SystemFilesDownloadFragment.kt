@@ -145,6 +145,7 @@ class SystemFilesDownloadFragment : Fragment() {
     override fun onResume() {
         super.onResume()
         SystemSaveGame.load()
+        if (_binding != null) reloadUi()
     }
 
     override fun onPause() {
@@ -155,6 +156,7 @@ class SystemFilesDownloadFragment : Fragment() {
     private fun reloadUi() {
         val preferences = PreferenceManager.getDefaultSharedPreferences(CitraApplication.appContext)
 
+        binding.switchRunSystemSetup.setOnCheckedChangeListener(null)
         binding.switchRunSystemSetup.isChecked = SystemSaveGame.getIsSystemSetupNeeded()
         binding.switchRunSystemSetup.setOnCheckedChangeListener { _, isChecked ->
             SystemSaveGame.setSystemSetupNeeded(isChecked)
@@ -195,6 +197,23 @@ class SystemFilesDownloadFragment : Fragment() {
             )
         }
 
+        binding.k3dsProfile.setOnClickListener {
+            SystemSaveGame.save()
+            org.citra.citra_emu.features.settings.ui.SettingsActivity.launch(
+                requireContext(), CitraSettings.SECTION_SYSTEM, ""
+            )
+        }
+        binding.k3dsDiagnostics.setOnClickListener {
+            val installed = gamesViewModel.games.value.filter { it.isSystemTitle }
+            val regions = homeMenuMap.filterValues { it.isNotEmpty() }.keys.joinToString(", ")
+            val names = installed.map { it.title }.distinct().sorted().joinToString("\n")
+            val report = getString(R.string.k3ds_diagnostics_report, regions.ifEmpty { "—" }, names.ifEmpty { "—" })
+            com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.k3ds_diagnostics)
+                .setMessage(report)
+                .setPositiveButton(android.R.string.ok, null)
+                .show()
+        }
         populateHomeMenuOptions()
         binding.k3dsAutoBoot?.isChecked = preferences.getBoolean("k3ds_auto_boot", false)
         binding.k3dsAutoBoot?.setOnCheckedChangeListener { _, checked ->

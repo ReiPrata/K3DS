@@ -95,6 +95,9 @@ android {
     }
 
     val keystoreFile = System.getenv("ANDROID_KEYSTORE_FILE")
+    if (System.getenv("GITHUB_ACTIONS") == "true" && System.getenv("GITHUB_REF_NAME") == "k3ds/development") {
+        require(!keystoreFile.isNullOrBlank()) { "K3DS release signing key is required in development CI" }
+    }
     if (keystoreFile != null) {
         signingConfigs {
             create("release") {

@@ -1068,4 +1068,7 @@
     <string name="k3ds_controls">Ativar HOME, ZL, ZR e C-Stick</string>
     <string name="k3ds_attribution">K3DS é baseado no Citra, Azahar e AzaharPlus. Créditos do logotipo original do Azahar: PabloMK7 e angyartanddraw.</string>
     <string name="citra_description">K3DS Console Edition — emulador de Nintendo 3DS de código aberto.\nLicenciado sob GPLv3 ou posterior.</string>
+    <string name="k3ds_profile">Configurar perfil do console</string>
+    <string name="k3ds_diagnostics">Aplicativos do sistema detectados</string>
+    <string name="k3ds_diagnostics_report">Regiões HOME disponíveis: %1$s\n\nAplicativos do sistema detectados na biblioteca:\n%2$s</string>
 </resources>

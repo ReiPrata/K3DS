@@ -124,7 +124,20 @@
                 android:enabled="false"
                 android:text="@string/start" />
 
-            <com.google.android.material.materialswitch.MaterialSwitch
+            <Button
+                    android:id="@+id/k3ds_profile"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="@string/k3ds_profile" />
+                <Button
+                    android:id="@+id/k3ds_diagnostics"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/k3ds_diagnostics" />
+                <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/k3ds_auto_boot"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
