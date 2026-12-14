@@ -309,6 +309,11 @@ class EmulationFragment :
                     true
                 }
 
+                R.id.menu_k3ds_slider -> {
+                    showK3dsSlider()
+                    true
+                }
+
                 R.id.menu_emulation_savestates -> {
                     showSavestateMenu()
                     true
@@ -1352,6 +1357,32 @@ class EmulationFragment :
             newAttributes?.height = (displayHeight * 0.85f).toInt()
             dialog.window?.attributes = newAttributes
         }
+    }
+
+    private fun showK3dsSlider() {
+        val setting = IntSetting.STEREOSCOPIC_3D_DEPTH
+        val control = Slider(requireContext()).apply {
+            valueFrom = 0f
+            valueTo = 100f
+            stepSize = 1f
+            value = activeSettings.get(setting).coerceIn(0, 100).toFloat()
+        }
+        val container = android.widget.LinearLayout(requireContext()).apply {
+            orientation = android.widget.LinearLayout.VERTICAL
+            val padding = (24 * resources.displayMetrics.density).toInt()
+            setPadding(padding, padding, padding, padding)
+            addView(control)
+        }
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.k3ds_slider)
+            .setView(container)
+            .setPositiveButton(android.R.string.ok) { _, _ ->
+                activeSettings.setByCurrentState(setting, control.value.toInt())
+                SettingsFile.saveSetting(setting, activeSettings)
+                NativeLibrary.reloadSettings()
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
     }
 
     private fun showAdjustScaleDialog(target: String) {
