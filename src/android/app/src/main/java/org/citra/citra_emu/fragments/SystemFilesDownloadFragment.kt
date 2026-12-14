@@ -283,6 +283,7 @@ class SystemFilesDownloadFragment : Fragment() {
             val rightInsets = barInsets.right + cutoutInsets.right
 
             val mlpAppBar = binding.toolbarSystemFiles.layoutParams as ViewGroup.MarginLayoutParams
+            mlpAppBar.topMargin = maxOf(barInsets.top, cutoutInsets.top)
             mlpAppBar.leftMargin = leftInsets
             mlpAppBar.rightMargin = rightInsets
             binding.toolbarSystemFiles.layoutParams = mlpAppBar
