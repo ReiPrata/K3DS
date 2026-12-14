@@ -42,7 +42,7 @@
     <string name="about_description">Build version, credits, and more</string>
     <string name="clear_streetpass_config_description">In case something went wrong with ZipPass</string>
     <string name="games_dir_selected">Application directory selected</string>
-    <string name="select_citra_user_folder_home_description">Changes the files that Azahar uses to load applications</string>
+    <string name="select_citra_user_folder_home_description">Choose where K3DS stores its user data</string>
     <string name="theme_and_color_description">Modify the look of the app</string>
     <string name="install_cia_title">Install CIA</string>
 
@@ -80,7 +80,7 @@
 
     <!-- Setup strings -->
     <string name="welcome">Welcome!</string>
-    <string name="welcome_description">Learn how to set up &lt;b>Azahar&lt;/b> and jump into emulation.</string>
+    <string name="welcome_description">Set up K3DS and start playing.</string>
     <string name="get_started">Get started</string>
     <string name="step_complete">Complete!</string>
     <string name="games">Applications</string>
