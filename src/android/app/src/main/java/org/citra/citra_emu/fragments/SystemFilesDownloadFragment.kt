@@ -196,8 +196,8 @@ class SystemFilesDownloadFragment : Fragment() {
         }
 
         populateHomeMenuOptions()
-        binding.k3dsAutoBoot.isChecked = preferences.getBoolean("k3ds_auto_boot", false)
-        binding.k3dsAutoBoot.setOnCheckedChangeListener { _, checked ->
+        binding.k3dsAutoBoot?.isChecked = preferences.getBoolean("k3ds_auto_boot", false)
+        binding.k3dsAutoBoot?.setOnCheckedChangeListener { _, checked ->
             preferences.edit().putBoolean("k3ds_auto_boot", checked).apply()
         }
         binding.buttonStartHomeMenu.setOnClickListener {
