@@ -22,6 +22,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.preference.PreferenceManager
+import androidx.navigation.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
 import com.google.android.material.color.MaterialColors
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -144,6 +145,9 @@ class GamesFragment : Fragment() {
         homeViewModel.setNavigationVisibility(visible = true, animated = true)
         homeViewModel.setStatusBarShadeVisibility(visible = true)
 
+        binding.k3dsConsoleButton.setOnClickListener {
+            binding.root.findNavController().navigate(R.id.systemFilesDownloadFragment)
+        }
         val inflater = LayoutInflater.from(requireContext())
 
         gameAdapter = GameAdapter(
@@ -320,8 +324,11 @@ class GamesFragment : Fragment() {
         val spacingNavigationRail =
             resources.getDimensionPixelSize(R.dimen.spacing_navigation_rail)
 
+        val consoleMargins = binding.k3dsConsoleButton.layoutParams as MarginLayoutParams
+        consoleMargins.topMargin = maxOf(barInsets.top, cutoutInsets.top) + extraListSpacing
+        binding.k3dsConsoleButton.layoutParams = consoleMargins
         binding.gridGames.updatePadding(
-            top = barInsets.top + extraListSpacing,
+            top = extraListSpacing,
             bottom = barInsets.bottom + spacingNavigation + extraListSpacing
         )
 
