@@ -309,6 +309,16 @@ class EmulationFragment :
                     true
                 }
 
+                R.id.menu_k3ds_volume -> {
+                    showK3dsVolume()
+                    true
+                }
+                R.id.menu_k3ds_controls -> {
+                    preferences.edit().putBoolean("buttonToggle6", true).putBoolean("buttonToggle7", true)
+                        .putBoolean("buttonToggle12", true).putBoolean("buttonToggle13", true).apply()
+                    binding.surfaceInputOverlay.refreshControls()
+                    true
+                }
                 R.id.menu_k3ds_slider -> {
                     showK3dsSlider()
                     true
@@ -1357,6 +1367,32 @@ class EmulationFragment :
             newAttributes?.height = (displayHeight * 0.85f).toInt()
             dialog.window?.attributes = newAttributes
         }
+    }
+
+    private fun showK3dsVolume() {
+        val setting = org.citra.citra_emu.features.settings.model.FloatSetting.AUDIO_VOLUME
+        val control = Slider(requireContext()).apply {
+            valueFrom = 0f
+            valueTo = 100f
+            stepSize = 1f
+            value = activeSettings.get(setting).coerceIn(0f, 100f).toInt().toFloat()
+        }
+        val container = android.widget.LinearLayout(requireContext()).apply {
+            orientation = android.widget.LinearLayout.VERTICAL
+            val padding = (24 * resources.displayMetrics.density).toInt()
+            setPadding(padding, padding, padding, padding)
+            addView(control)
+        }
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.k3ds_volume)
+            .setView(container)
+            .setPositiveButton(android.R.string.ok) { _, _ ->
+                activeSettings.setByCurrentState(setting, control.value)
+                SettingsFile.saveSetting(setting, activeSettings)
+                NativeLibrary.reloadSettings()
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
     }
 
     private fun showK3dsSlider() {

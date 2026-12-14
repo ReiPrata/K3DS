@@ -47,6 +47,13 @@ jobs:
       - name: Build
         run: |
           export JAVA_HOME="$JAVA_HOME_17_X64"
+          if [[ -n "$ANDROID_KEYSTORE_B64" ]]; then
+            test -n "$ANDROID_KEY_ALIAS" && test -n "$ANDROID_KEYSTORE_PASS"
+            umask 077
+            export ANDROID_KEYSTORE_FILE="$RUNNER_TEMP/k3ds-signing.jks"
+            printf "%s" "$ANDROID_KEYSTORE_B64" | base64 --decode > "$ANDROID_KEYSTORE_FILE"
+            trap 'rm -f "$ANDROID_KEYSTORE_FILE"' EXIT
+          fi
           cd src/android
           chmod +x gradlew
           ./gradlew assembleVanillaRelease

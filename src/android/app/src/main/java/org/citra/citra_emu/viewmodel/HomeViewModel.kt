@@ -21,6 +21,7 @@ import org.citra.citra_emu.utils.GameHelper
 import org.citra.citra_emu.utils.PermissionsHandler
 
 class HomeViewModel : ViewModel() {
+    var k3dsAutoBootAttempted = false
     val navigationVisible get() = _navigationVisible.asStateFlow()
     private val _navigationVisible = MutableStateFlow(Pair(false, false))
 

@@ -33,6 +33,7 @@ import kotlinx.coroutines.launch
 import org.citra.citra_emu.BuildConfig
 import org.citra.citra_emu.CitraApplication
 import org.citra.citra_emu.NativeLibrary
+import org.citra.citra_emu.HomeNavigationDirections
 import org.citra.citra_emu.R
 import org.citra.citra_emu.adapters.GameAdapter
 import org.citra.citra_emu.databinding.FragmentGamesBinding
@@ -146,7 +147,11 @@ class GamesFragment : Fragment() {
         homeViewModel.setStatusBarShadeVisibility(visible = true)
 
         binding.k3dsConsoleButton.setOnClickListener {
+            if (!launchConsole()) binding.root.findNavController().navigate(R.id.systemFilesDownloadFragment)
+        }
+        binding.k3dsConsoleButton.setOnLongClickListener {
             binding.root.findNavController().navigate(R.id.systemFilesDownloadFragment)
+            true
         }
         val inflater = LayoutInflater.from(requireContext())
 
@@ -253,8 +258,23 @@ class GamesFragment : Fragment() {
             )
     }
 
+    private fun launchConsole(): Boolean {
+        val prefs = PreferenceManager.getDefaultSharedPreferences(requireContext())
+        val region = prefs.getInt("k3ds_console_region", -1)
+        if (region < 0) return false
+        val path = NativeLibrary.getHomeMenuPath(region)
+        if (path.isEmpty()) return false
+        val game = Game(title = getString(R.string.home_menu), path = path, filename = "")
+        binding.root.findNavController().navigate(HomeNavigationDirections.actionGlobalEmulationActivity(game))
+        return true
+    }
+
     override fun onResume() {
         super.onResume()
+        if (!homeViewModel.k3dsAutoBootAttempted) {
+            homeViewModel.k3dsAutoBootAttempted = true
+            if (PreferenceManager.getDefaultSharedPreferences(requireContext()).getBoolean("k3ds_auto_boot", false) && launchConsole()) return
+        }
 
         // Perform update check
         @Suppress("SimplifyBooleanWithConstants", "RedundantSuppression")

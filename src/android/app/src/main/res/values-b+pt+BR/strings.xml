@@ -1063,4 +1063,7 @@
     <string name="system_files_download">Arquivos do console</string>
     <string name="k3ds_console">K3DS Console — Menu HOME</string>
     <string name="k3ds_slider">Regulador físico 3D (0–100%)</string>
+    <string name="k3ds_auto_boot">Iniciar console automaticamente após escolher a região</string>
+    <string name="k3ds_volume">Volume do console</string>
+    <string name="k3ds_controls">Ativar HOME, ZL, ZR e C-Stick</string>
 </resources>

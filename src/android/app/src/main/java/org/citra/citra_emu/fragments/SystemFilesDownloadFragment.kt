@@ -196,8 +196,15 @@ class SystemFilesDownloadFragment : Fragment() {
         }
 
         populateHomeMenuOptions()
+        binding.k3dsAutoBoot.isChecked = preferences.getBoolean("k3ds_auto_boot", false)
+        binding.k3dsAutoBoot.setOnCheckedChangeListener { _, checked ->
+            preferences.edit().putBoolean("k3ds_auto_boot", checked).apply()
+        }
         binding.buttonStartHomeMenu.setOnClickListener {
-            val menuPath = homeMenuMap[binding.dropdownSystemRegionStart.text.toString()]!!
+            val selected = binding.dropdownSystemRegionStart.text.toString()
+            val menuPath = homeMenuMap[selected]?.takeIf { it.isNotEmpty() } ?: return@setOnClickListener
+            val index = resources.getStringArray(R.array.systemFileRegions).indexOf(selected)
+            if (index >= 0) preferences.edit().putInt("k3ds_console_region", regionValues[index]).apply()
             val menu = Game(
                 title = getString(R.string.home_menu),
                 path = menuPath,
@@ -248,6 +255,9 @@ class SystemFilesDownloadFragment : Fragment() {
     }
 
     private fun populateHomeMenuOptions() {
+        homeMenuMap.clear()
+        binding.systemRegionStart.isEnabled = false
+        binding.buttonStartHomeMenu.isEnabled = false
         regionValues = resources.getIntArray(R.array.systemFileRegionValues)
         val regionEntries = resources.getStringArray(R.array.systemFileRegions)
         regionValues.forEachIndexed { i: Int, region: Int ->
@@ -268,7 +278,9 @@ class SystemFilesDownloadFragment : Fragment() {
                     availableMenus.keys.toList()
                 )
             )
-            binding.dropdownSystemRegionStart.setText(availableMenus.keys.first(), false)
+            val saved = PreferenceManager.getDefaultSharedPreferences(requireContext()).getInt("k3ds_console_region", -1)
+            val preferred = regionEntries.getOrNull(regionValues.indexOf(saved))
+            binding.dropdownSystemRegionStart.setText(availableMenus.keys.firstOrNull { it == preferred } ?: availableMenus.keys.first(), false)
         }
     }
 

@@ -18,6 +18,14 @@
         android:title="@string/k3ds_slider" />
 
     <item
+        android:id="@+id/menu_k3ds_volume"
+        android:icon="@drawable/ic_settings"
+        android:title="@string/k3ds_volume" />
+    <item
+        android:id="@+id/menu_k3ds_controls"
+        android:icon="@drawable/ic_controller"
+        android:title="@string/k3ds_controls" />
+    <item
         android:id="@+id/menu_overlay_options"
         android:icon="@drawable/ic_controller"
         android:title="@string/emulation_overlay_options" />

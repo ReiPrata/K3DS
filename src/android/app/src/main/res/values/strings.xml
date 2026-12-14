@@ -1197,4 +1197,7 @@
 
     <string name="k3ds_console">K3DS Console — HOME menu</string>
     <string name="k3ds_slider">Physical 3D slider (0–100%)</string>
+    <string name="k3ds_auto_boot">Start console automatically after selecting a region</string>
+    <string name="k3ds_volume">Console volume</string>
+    <string name="k3ds_controls">Enable HOME, ZL, ZR and C-Stick</string>
 </resources>
