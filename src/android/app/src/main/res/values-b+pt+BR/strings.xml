@@ -15,7 +15,7 @@
     <string name="install_game_content">Instalar arquivo CIA</string>
     <string name="install_game_content_description">Instalar aplicativos, atualizações ou DLC</string>
     <string name="share_log">Compartilhar Log</string>
-    <string name="share_log_description">Compartilhe o arquivo de log do Azahar para depurar problemas</string>
+    <string name="share_log_description">Compartilhe o log do K3DS para diagnosticar problemas</string>
     <string name="gpu_driver_manager">Gerenciador de Driver da GPU</string>
     <string name="install_gpu_driver">Instalar driver da GPU</string>
     <string name="install_gpu_driver_description">Instale drivers alternativos para poder obter desempenho ou precisão</string>
@@ -24,11 +24,11 @@
     <string name="custom_driver_not_supported_description">O carregamento de driver personalizado não é suportado atualmente para este dispositivo.\nVerifique esta opção novamente no futuro para ver se o suporte foi adicionado!</string>
     <string name="share_log_not_found">Nenhum arquivo de log encontrado</string>
     <string name="select_games_folder">Selecionar Pasta de Aplicativos</string>
-    <string name="select_games_folder_description">Permite que o Azahar preencha a lista de aplicativos</string>
+    <string name="select_games_folder_description">Escolha a pasta dos jogos do K3DS</string>
     <string name="about">Sobre</string>
     <string name="about_description">Versão da compilação, créditos e mais</string>
     <string name="games_dir_selected">Diretório do aplicativo selecionado</string>
-    <string name="select_citra_user_folder_home_description">Altera os arquivos que o Azahar usa para carregar aplicativos</string>
+    <string name="select_citra_user_folder_home_description">Escolha onde o K3DS armazena seus dados</string>
     <string name="theme_and_color_description">Modificar a aparência do aplicativo</string>
     <string name="install_cia_title">Instalar arquivo CIA</string>
 
@@ -61,7 +61,7 @@
     <string name="licenses">Licenças</string>
     <!-- Setup strings -->
     <string name="welcome">Bem-vindo</string>
-    <string name="welcome_description">Aprenda a como configurar o &lt;b>Azahar&lt;/b> e pule para a emulação.</string>
+    <string name="welcome_description">Configure o K3DS e comece a jogar.</string>
     <string name="get_started">Comece agora</string>
     <string name="step_complete">Concluído!</string>
     <string name="games">Aplicativos</string>
@@ -82,14 +82,14 @@
     <string name="permission_denied">Permissão negada</string>
     <string name="add_games_warning">Pular seleção da pasta de aplicativos?</string>
     <string name="add_games_warning_description">Os softwares não serão exibidos na lista de Aplicativos se uma pasta não for selecionada.</string>
-    <string name="permissions">Premissões</string>
+    <string name="permissions">Permissões</string>
     <string name="select_emulator_data_folders">Pastas de Dados</string>
     <string name="select_emulator_data_folders_description"><![CDATA[Selecione pastas de dados<br/>(Pasta de usuário é necessária)]]></string>
     <string name="permissions_description">Conceda permissões opcionais para usar recursos específicos do emulador.</string>
     <string name="warning_help">Ajuda</string>
     <string name="warning_skip">Pular</string>
     <string name="warning_cancel">Cancelar</string>
-    <string name="select_citra_user_folder">Selecione a Pasta do Usuário</string>
+    <string name="select_citra_user_folder">Pasta do usuário</string>
     <string name="select_citra_user_folder_description"><![CDATA[Selecione o seu <a href=\"https://github.com/azahar-emu/azahar/wiki/Android-User-Data-and-Storage\">diretório de dados de usuário</a> com o botão abaixo.]]></string>
     <string name="select_which_user_directory_to_use">Parece que você possui pastas de usuário configuradas tanto para o Lime3DS quanto para o Azahar. Isso provavelmente ocorreu porque você atualizou para o Azahar e, quando solicitado, escolheu uma pasta de usuário diferente da que era usada pelo Lime3DS.\n\nIsso pode ter feito você pensar que perdeu seus saves ou outras configurações — pedimos desculpas se isso aconteceu.\n\nVocê gostaria de voltar a usar sua pasta de usuário original do Lime3DS, restaurando as configurações e jogos salvos do Lime3DS, ou manter sua pasta de usuário atual do Azahar?\n\nNenhuma das pastas será excluída, independentemente da sua escolha, e você pode alternar livremente entre elas usando a opção Selecionar Pasta do Usuário.</string>
     <string name="keep_current_azahar_directory">Manter diretório atual do Azahar</string>
@@ -1051,4 +1051,14 @@
     <string name="update_check_channel_stable">Estável</string>
     <string name="update_check_channel_prerelease">Pré-lançamento</string>
 
+    <string name="lan_permission">Rede local</string>
+    <string name="notifications_permission">Notificações</string>
+    <string name="grid_menu_core_export_zippass">Exportar dados ZipPass</string>
+    <string name="grid_menu_core_import_zippass">Importar dados ZipPass</string>
+    <string name="export_zippass_description">Exportar dados StreetPass em arquivo ZIP</string>
+    <string name="import_zippass_description">Importar dados StreetPass de arquivo ZIP</string>
+    <string name="clear_streetpass_config">Limpar configuração StreetPass</string>
+    <string name="clear_streetpass_config_description">Use se houver problemas com o ZipPass</string>
+    <string name="download_system_files">Baixar arquivos do sistema</string>
+    <string name="system_files_download">Arquivos do console</string>
 </resources>
