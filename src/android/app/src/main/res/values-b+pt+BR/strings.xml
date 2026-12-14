@@ -1061,4 +1061,6 @@
     <string name="clear_streetpass_config_description">Use se houver problemas com o ZipPass</string>
     <string name="download_system_files">Baixar arquivos do sistema</string>
     <string name="system_files_download">Arquivos do console</string>
+    <string name="k3ds_console">K3DS Console — Menu HOME</string>
+    <string name="k3ds_slider">Regulador físico 3D (0–100%)</string>
 </resources>
