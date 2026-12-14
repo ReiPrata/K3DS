@@ -194,7 +194,7 @@ class SetupFragment : Fragment() {
                                 )
                             )
                         }
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.CINNAMON_BUN) {
+                        if (Build.VERSION.SDK_INT >= 37) {
                             add(
                                 PageButton(
                                     R.drawable.ic_network,
@@ -203,13 +203,13 @@ class SetupFragment : Fragment() {
                                     buttonAction = {
                                         pageButtonCallback = it
                                         permissionLauncher.launch(
-                                            Manifest.permission.ACCESS_LOCAL_NETWORK
+                                            "android.permission.ACCESS_LOCAL_NETWORK"
                                         )
                                     },
                                     buttonState = {
                                         if (ContextCompat.checkSelfPermission(
                                                 requireContext(),
-                                                Manifest.permission.ACCESS_LOCAL_NETWORK
+                                                "android.permission.ACCESS_LOCAL_NETWORK"
                                             ) == PackageManager.PERMISSION_GRANTED
                                         ) {
                                             ButtonState.BUTTON_ACTION_COMPLETE
