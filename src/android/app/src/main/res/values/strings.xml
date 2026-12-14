@@ -1195,4 +1195,6 @@
     <string name="update_check_channel_stable">Stable</string>
     <string name="update_check_channel_prerelease">Prerelease</string>
 
+    <string name="k3ds_console">K3DS Console — HOME menu</string>
+    <string name="k3ds_slider">Physical 3D slider (0–100%)</string>
 </resources>
