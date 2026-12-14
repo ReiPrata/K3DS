@@ -43,7 +43,7 @@
                 android:layout_height="104dp"
                 android:layout_marginTop="20dp"
                 android:layout_gravity="center_horizontal"
-                android:src="@drawable/ic_citra_full" />
+                android:src="@drawable/ic_k3ds" />
 
             <com.google.android.material.divider.MaterialDivider
                 android:layout_width="match_parent"
@@ -57,7 +57,7 @@
 				android:layout_height="wrap_content"
 				android:layout_marginHorizontal="24dp"
 				android:textAlignment="viewStart"
-				android:text="The Azahar logo is the property of PabloMK7 and angyartanddraw" />
+				android:text="@string/k3ds_attribution" />
 					
             <com.google.android.material.divider.MaterialDivider
                 android:layout_width="match_parent"
