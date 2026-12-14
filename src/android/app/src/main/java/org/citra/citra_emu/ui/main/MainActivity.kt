@@ -300,7 +300,7 @@ class MainActivity :
             }
         }
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.CINNAMON_BUN) {
+        if (Build.VERSION.SDK_INT >= 37) {
             if (supportFragmentManager.findFragmentByTag(GrantMissingLanPermissionFragment.TAG) ==
                 null
             ) {
@@ -309,7 +309,7 @@ class MainActivity :
 
                 if (ContextCompat.checkSelfPermission(
                         this,
-                        Manifest.permission.ACCESS_LOCAL_NETWORK
+                        "android.permission.ACCESS_LOCAL_NETWORK"
                     ) != PackageManager.PERMISSION_GRANTED
                 ) {
                     requestMissingLanPermission()
