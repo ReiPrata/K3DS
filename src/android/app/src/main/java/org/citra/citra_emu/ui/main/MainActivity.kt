@@ -219,11 +219,36 @@ class MainActivity :
         super.onSaveInstanceState(outState)
     }
 
+    private var whatsNewDialog: androidx.appcompat.app.AlertDialog? = null
+
     override fun onResume() {
         checkUserPermissions()
 
         ThemeUtil.setCorrectTheme(this)
         super.onResume()
+        binding.root.post { maybeShowK3dsWhatsNew() }
+    }
+
+    private fun maybeShowK3dsWhatsNew() {
+        if (isFinishing || isDestroyed || !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return
+        if (whatsNewDialog?.isShowing == true || supportFragmentManager.isStateSaved) return
+        val preferences = PreferenceManager.getDefaultSharedPreferences(applicationContext)
+        if (preferences.getBoolean(CitraSettings.PREF_FIRST_APP_LAUNCH, true)) return
+        if (!DirectoryInitialization.areCitraDirectoriesReady() || !PermissionsHandler.hasWriteAccess(this)) return
+        if (supportFragmentManager.fragments.any { it is androidx.fragment.app.DialogFragment && it.dialog?.isShowing == true }) return
+
+        val buildId = "${BuildConfig.VERSION_CODE}:${BuildConfig.GIT_HASH}"
+        val key = "k3ds_last_seen_changelog"
+        if (preferences.getString(key, "") == buildId) return
+
+        whatsNewDialog = com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.k3ds_whats_new)
+            .setMessage(getString(R.string.k3ds_whats_new_body, BuildConfig.GIT_HASH, BuildConfig.VERSION_CODE))
+            .setPositiveButton(R.string.k3ds_whats_new_continue) { _, _ ->
+                preferences.edit().putString(key, buildId).apply()
+            }
+            .setCancelable(false)
+            .show()
     }
 
     override fun onDestroy() {
@@ -323,6 +348,7 @@ class MainActivity :
         (binding.navigationView as NavigationBarView).setupWithNavController(navController)
         SettingsFile.loadGlobalSettings(CitraSettings.activeSettings)
         GamepadHelper.migrateGamepadSharedPrefsToActiveSettings()
+        binding.root.post { maybeShowK3dsWhatsNew() }
     }
 
     private fun setUpNavigation(savedInstanceState: Bundle?, navController: NavController) {

@@ -1084,4 +1084,7 @@
     <string name="k3ds_cloud_restored">Backup restaurado. Os dados anteriores estão em:\n%1$s\n\nFeche e abra novamente o K3DS. Estados de jogo podem ser incompatíveis entre versões do emulador.</string>
     <string name="k3ds_cloud_exit">Fechar K3DS</string>
     <string name="k3ds_cloud_error">Falha na operação: %1$s\n\nNão use um backup incompleto. Caso uma pasta de recuperação tenha sido criada, preserve-a.</string>
+    <string name="k3ds_whats_new">Novidades desta versão</string>
+    <string name="k3ds_whats_new_body">Compilação %1$s (%2$d)\n\n• K3DS Cloud: criar e restaurar backups ZIP pelo Android, incluindo Google Drive quando disponível.\n• Saves, estados de jogo, configurações e dados do console; dados anteriores preservados na restauração.\n• Validação de arquivos e proteção contra caminhos inválidos.\n• Esta janela aparece uma vez por nova compilação instalada.\n\nNesta versão o backup é manual. Confirme o envio ao Drive antes de apagar arquivos locais.</string>
+    <string name="k3ds_whats_new_continue">Continuar</string>
 </resources>
