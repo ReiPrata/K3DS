@@ -86,6 +86,15 @@ class HomeSettingsFragment : Fragment() {
                 { SettingsActivity.launch(requireContext(), SettingsFile.FILE_NAME_CONFIG, "") }
             ),
             HomeSetting(
+                R.string.k3ds_cloud,
+                R.string.k3ds_cloud_description,
+                R.drawable.ic_zippass_export,
+                {
+                    startActivity(Intent(requireContext(), org.citra.citra_emu.activities.K3dsCloudActivity::class.java))
+                },
+                { !org.citra.citra_emu.utils.BuildUtil.isGooglePlayBuild }
+            ),
+            HomeSetting(
                 R.string.grid_menu_core_export_zippass,
                 R.string.export_zippass_description,
                 R.drawable.ic_zippass_export,

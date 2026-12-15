@@ -1204,4 +1204,17 @@
     <string name="k3ds_profile">Console profile settings</string>
     <string name="k3ds_diagnostics">System application inventory</string>
     <string name="k3ds_diagnostics_report">Available HOME regions: %1$s\n\nSystem applications detected in the library:\n%2$s</string>
+    <string name="k3ds_cloud">K3DS Cloud</string>
+    <string name="k3ds_cloud_description">Back up or restore console data and saves</string>
+    <string name="k3ds_cloud_instructions">Create a ZIP backup of saves, save states, settings, console profile, installed applications and SD data. Choose Downloads or Google Drive if available in the Android file picker.\n\nSeparate ROM folders, system keys in sysdata, caches and logs are excluded. The NAND and SD data may contain installed titles and private console information; keep the ZIP private. This preview is manual and not encrypted.</string>
+    <string name="k3ds_cloud_export">Create backup</string>
+    <string name="k3ds_cloud_restore">Restore backup</string>
+    <string name="k3ds_cloud_restore_confirm">Close all games and wait for any installation to finish first. Restore replaces the included data folders and portable Android settings; newer saves may be overwritten. The current folders will be retained in a recovery folder. Enough free storage is required for the archive and extracted data. Continue?</string>
+    <string name="k3ds_cloud_working">Please wait. Keep the app open until the operation finishes.</string>
+    <string name="k3ds_cloud_close_game">Close any running game and finish application installation before continuing.</string>
+    <string name="k3ds_cloud_no_folder">The local K3DS user folder is not available. Check the selected folder and storage permission.</string>
+    <string name="k3ds_cloud_exported">Backup file written. If you chose Google Drive, check that the upload has completed before deleting any local data.</string>
+    <string name="k3ds_cloud_restored">Backup restored. Previous data is retained in:\n%1$s\n\nClose and reopen K3DS. Save states can be incompatible between emulator versions.</string>
+    <string name="k3ds_cloud_exit">Close K3DS</string>
+    <string name="k3ds_cloud_error">Operation failed: %1$s\n\nDo not use an incomplete backup. If a recovery folder was created, keep it.</string>
 </resources>

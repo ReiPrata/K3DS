@@ -1071,4 +1071,17 @@
     <string name="k3ds_profile">Configurar perfil do console</string>
     <string name="k3ds_diagnostics">Aplicativos do sistema detectados</string>
     <string name="k3ds_diagnostics_report">Regiões HOME disponíveis: %1$s\n\nAplicativos do sistema detectados na biblioteca:\n%2$s</string>
+    <string name="k3ds_cloud">K3DS Cloud</string>
+    <string name="k3ds_cloud_description">Salvar ou recuperar dados do console e saves</string>
+    <string name="k3ds_cloud_instructions">Crie um backup ZIP dos saves, estados de jogo, configurações, perfil do console, aplicativos instalados e dados do SD. Escolha Downloads ou Google Drive, se disponível no seletor de arquivos do Android.\n\nPastas separadas de ROMs, chaves em sysdata, cache e logs não são incluídos. A NAND e os dados do SD podem conter títulos instalados e informações privadas do console; mantenha o ZIP privado. Nesta versão de teste o backup é manual e sem criptografia.</string>
+    <string name="k3ds_cloud_export">Criar backup</string>
+    <string name="k3ds_cloud_restore">Restaurar backup</string>
+    <string name="k3ds_cloud_restore_confirm">Feche os jogos e aguarde o término das instalações. A restauração substitui as pastas incluídas no backup e as preferências portáteis do Android; saves recentes podem ser sobrescritos. Os dados atuais serão mantidos em uma pasta de recuperação. É necessário espaço livre para o ZIP e os arquivos extraídos. Continuar?</string>
+    <string name="k3ds_cloud_working">Aguarde. Mantenha o aplicativo aberto até concluir a operação.</string>
+    <string name="k3ds_cloud_close_game">Feche os jogos e aguarde a instalação de aplicativos antes de continuar.</string>
+    <string name="k3ds_cloud_no_folder">A pasta local de dados do K3DS não está disponível. Verifique a pasta selecionada e a permissão de armazenamento.</string>
+    <string name="k3ds_cloud_exported">Arquivo de backup gravado. Se escolheu o Google Drive, confirme que o envio terminou antes de apagar qualquer dado local.</string>
+    <string name="k3ds_cloud_restored">Backup restaurado. Os dados anteriores estão em:\n%1$s\n\nFeche e abra novamente o K3DS. Estados de jogo podem ser incompatíveis entre versões do emulador.</string>
+    <string name="k3ds_cloud_exit">Fechar K3DS</string>
+    <string name="k3ds_cloud_error">Falha na operação: %1$s\n\nNão use um backup incompleto. Caso uma pasta de recuperação tenha sido criada, preserve-a.</string>
 </resources>
